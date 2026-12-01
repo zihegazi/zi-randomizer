@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zi Random">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Zi Randomizer</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <style>
   * {
     margin: 0;
@@ -2040,60 +2040,70 @@ button,.cs-item,.die-shell,.domino-tile,.coin-stage,.rps-choice-btn,.stepper-btn
   input,select{font-size:16px}
 }
 @media (max-width:600px){
-  .container{padding-top:52px}
+  .container{padding-top:10px}
   h1{font-size:34px;letter-spacing:3px}
   .header-row{gap:8px}
   .card{padding:10px}
   .item-settings-modal{width:94vw}
 }
 @media (display-mode:standalone){body{-webkit-touch-callout:none}}
+
+/* ==================== SIDE RAIL (tools + utilities) ==================== */
+:root{--rail-w:60px}
+.rail{position:fixed;top:0;left:0;bottom:0;width:calc(var(--rail-w) + env(safe-area-inset-left,0px));padding:calc(env(safe-area-inset-top,0px) + 10px) 0 calc(env(safe-area-inset-bottom,0px) + 10px) env(safe-area-inset-left,0px);display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--surface);border-right:1px solid var(--border);z-index:100}
+.rail-util{display:flex;flex-direction:column;gap:6px;align-items:center}
+.rail-sep{width:28px;height:1px;background:var(--border);flex-shrink:0}
+.rail-tools{display:flex;flex-direction:column;gap:4px;align-items:center;overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;width:100%;scrollbar-width:none;padding:2px 0}
+.rail-tools::-webkit-scrollbar{display:none}
+.rail-btn{width:42px;height:42px;flex-shrink:0;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;transition:all .2s ease;padding:0}
+.rail-btn:hover:not(:disabled){color:var(--text);background:var(--surface2);border-color:var(--border)}
+.rail-btn.active{background:var(--accent);color:#000;box-shadow:0 0 14px rgba(245,197,24,.45)}
+.rail-btn:disabled{opacity:.3;cursor:default}
+.rail-btn[hidden]{display:none}
+.rail-util .rail-btn{background:var(--surface2);border-color:var(--border);color:var(--text)}
+#installBtn{color:var(--accent3);border-color:var(--accent3);animation:installPulse 2.4s ease-in-out infinite}
+@keyframes installPulse{0%,100%{box-shadow:0 0 0 rgba(92,224,192,0)}50%{box-shadow:0 0 14px rgba(92,224,192,.5)}}
+.rail .theme-toggle{min-width:42px;transform:none}
+.rail .theme-toggle:hover{transform:none}
+.rail-tip{position:fixed;left:calc(var(--rail-w) + env(safe-area-inset-left,0px) + 8px);transform:translateY(-50%) translateX(-6px);background:var(--surface);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700;max-width:min(70vw,320px);box-shadow:0 6px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:3500}
+.rail-tip.show{opacity:1;transform:translateY(-50%)}
+.tool-name{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:30px;padding:4px 12px}
+.tool-name .ic{color:var(--accent)}
+body{padding-left:calc(var(--rail-w) + env(safe-area-inset-left,0px))!important}
+.container{padding-top:10px}
+@media (max-width:600px){
+  :root{--rail-w:54px}
+  h1{font-size:30px!important;letter-spacing:2px!important;white-space:nowrap}
+  .header-row h1{gap:8px}
+  .rail-btn{width:40px;height:40px}
+  .container{padding-top:10px}
+}
+@media (pointer:coarse){.rail-btn{width:44px;height:44px;min-height:44px}}
+@media (max-height:520px){.rail{gap:4px}.rail-btn{width:36px;height:36px}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.1"/><circle cx="16" cy="8" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="8" cy="16" r="1.1"/><circle cx="16" cy="16" r="1.1"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8.5c-1.6-2.2-4.2 0-2.6 2L12 13.5l2.6-3c1.6-2-1-4.2-2.6-2z"/></symbol><symbol id="i-domino" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M12 6v12"/><circle cx="7.5" cy="12" r=".9"/><circle cx="16.5" cy="9.5" r=".9"/><circle cx="16.5" cy="14.5" r=".9"/></symbol><symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M18.4 5.6l-5 5M10.6 13.4l-5 5"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M16 7l3 3"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></symbol><symbol id="i-rock" viewBox="0 0 24 24"><path d="M6 12a6 6 0 0 1 12 0v3a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M9 9v3M12 8v4M15 9v3"/></symbol><symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol><symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol><symbol id="i-oracle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="4"/><path d="M12 8l1.5 3h-3z"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4z"/></symbol><symbol id="i-trident" viewBox="0 0 24 24"><path d="M12 3v18M6 3v5a6 6 0 0 0 12 0V3"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 1c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M4 18 9 6l5 12M5.8 14h6.4M16 18v-7a2 2 0 0 1 4 0v7M16 15h4"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.1"/><circle cx="16" cy="8" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="8" cy="16" r="1.1"/><circle cx="16" cy="16" r="1.1"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></symbol><symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8.5c-1.6-2.2-4.2 0-2.6 2L12 13.5l2.6-3c1.6-2-1-4.2-2.6-2z"/></symbol><symbol id="i-domino" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M12 6v12"/><circle cx="7.5" cy="12" r=".9"/><circle cx="16.5" cy="9.5" r=".9"/><circle cx="16.5" cy="14.5" r=".9"/></symbol><symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M18.4 5.6l-5 5M10.6 13.4l-5 5"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M16 7l3 3"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></symbol><symbol id="i-rock" viewBox="0 0 24 24"><path d="M6 12a6 6 0 0 1 12 0v3a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M9 9v3M12 8v4M15 9v3"/></symbol><symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol><symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol><symbol id="i-oracle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="4"/><path d="M12 8l1.5 3h-3z"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4z"/></symbol><symbol id="i-trident" viewBox="0 0 24 24"><path d="M12 3v18M6 3v5a6 6 0 0 0 12 0V3"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 1c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M4 18 9 6l5 12M5.8 14h6.4M16 18v-7a2 2 0 0 1 4 0v7M16 15h4"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol></svg>
 
-<div class="toolbar">
-  <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
-</div>
+<nav class="rail" id="rail" aria-label="Tools">
+  <div class="rail-util">
+    <button class="rail-btn" id="installBtn" type="button" hidden aria-label="Install app"></button>
+    <button class="rail-btn" id="settingsBtn" type="button" aria-label="Settings"></button>
+    <button class="rail-btn theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Dark / light mode"></button>
+  </div>
+  <div class="rail-sep"></div>
+  <div class="rail-tools" id="railTools"></div>
+</nav>
+<div class="rail-tip" id="railTip" role="status"></div>
 
 
 		  
 <div class="container">
   <header>
     <div class="header-row">
-      <h1><img class="logo" src="icons/icon-192.png" alt="" onerror="this.remove()">Zi RANDOMIZER</h1>
-      <div class="custom-select" id="navDropdown">
-        <button type="button" class="custom-select-trigger" id="navTrigger">
-          <span id="navLabel"><svg class="ic" aria-hidden="true"><use href="#i-dice"/></svg>Dice</span>
-          <svg width="20" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="#f5c518"/></svg>
-        </button>
-        <div class="custom-select-list" id="navList">
-          <div class="item-settings-modal-header nav-list-header">
-            <div class="item-settings-modal-title"><svg class="ic" aria-hidden="true"><use href="#i-dice"/></svg> Choose a Tool</div>
-            <button type="button" class="item-settings-close" onclick="document.getElementById('navDropdown').classList.remove('open')"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <h1><img class="logo" src="icon-192.png" alt="" onerror="this.remove()">Zi RANDOMIZER</h1>
           </div>
-          <div class="nav-scroll-area">
-            <div class="cs-item active" data-value="dice"><svg class="ic" aria-hidden="true"><use href="#i-dice"/></svg>Dice</div>
-            <div class="cs-item" data-value="coin"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg>Coin</div>
-            <div class="cs-item" data-value="number"><svg class="ic" aria-hidden="true"><use href="#i-hash"/></svg>Number</div>
-            <div class="cs-item" data-value="card"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg>Card</div>
-            <div class="cs-item" data-value="domino"><svg class="ic" aria-hidden="true"><use href="#i-domino"/></svg>Domino</div>
-            <div class="cs-item" data-value="wheel"><svg class="ic" aria-hidden="true"><use href="#i-wheel"/></svg>Wheel</div>
-            <div class="cs-item" data-value="multi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Multi Choice</div>
-            <div class="cs-item" data-value="shuffle"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg>Shuffle</div>
-            <div class="cs-item" data-value="teams"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Teams</div>
-            <div class="cs-item" data-value="bracket"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>Tournament</div>
-            <div class="cs-item" data-value="datetime"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Date/Time</div>
-            <div class="cs-item" data-value="timer"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg>Timer</div>
-            <div class="cs-item" data-value="password"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Password</div>
-            <div class="cs-item" data-value="color"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg>Color</div>
-            <div class="cs-item" data-value="rps"><svg class="ic" aria-hidden="true"><use href="#i-scissors"/></svg>Rock Paper Scissors</div>
-            <div class="cs-item" data-value="emoji"><svg class="ic" aria-hidden="true"><use href="#i-smile"/></svg>Random Emoji</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p style="font-size: 12px; color: var(--muted); letter-spacing: 2px;">Random Selection Tools</p>
+    
   </header>
 
   <div id="panels"></div>
@@ -3574,69 +3584,131 @@ function copyEmoji() {
   });
 }
 
-const navDropdown = document.getElementById('navDropdown');
-const navTrigger  = document.getElementById('navTrigger');
-const navLabel    = document.getElementById('navLabel');
-const navList     = document.getElementById('navList');
+const TOOLS = [
+  ['dice','dice','Dice'],['coin','coin','Coin'],['number','hash','Number'],['card','card','Card'],
+  ['domino','domino','Domino'],['wheel','wheel','Wheel'],['multi','target','Multi Choice'],['shuffle','shuffle','Shuffle'],
+  ['teams','users','Teams'],['bracket','trophy','Tournament'],['datetime','calendar','Date/Time'],['timer','timer','Timer'],
+  ['password','key','Password'],['color','palette','Color'],['rps','scissors','Rock Paper Scissors'],['emoji','smile','Random Emoji']
+];
+const SETTINGS_TITLES = {dice:'Dice Settings',coin:'Coin Settings',number:'Number Settings',multi:'Multi Choice Settings',datetime:'Date Settings',wheel:'Wheel Settings',teams:'Team Settings',timer:'Timer Settings',card:'Card Settings',shuffle:'Shuffler Settings',password:'Password Settings',color:'Color Settings',domino:'Domino Settings',bracket:'Bracket Settings',emoji:'Emoji Settings'};
+const railTools = document.getElementById('railTools');
+const railTip = document.getElementById('railTip');
+const settingsBtn = document.getElementById('settingsBtn');
+const installBtn = document.getElementById('installBtn');
+let tipTimer = null;
 
-navTrigger.addEventListener('click', (e) => {
-  e.stopPropagation();
-  navDropdown.classList.toggle('open');
+function showTip(btn, text, ms) {
+  const r = btn.getBoundingClientRect();
+  railTip.textContent = text;
+  railTip.style.top = (r.top + r.height / 2) + 'px';
+  railTip.classList.add('show');
+  clearTimeout(tipTimer);
+  tipTimer = setTimeout(() => railTip.classList.remove('show'), ms || 1600);
+}
+
+TOOLS.forEach(([id, icon, name]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'rail-btn'; b.dataset.value = id;
+  b.title = name; b.setAttribute('aria-label', name);
+  b.innerHTML = ic(icon);
+  b.addEventListener('click', () => { selectTool(id); showTip(b, name); });
+  railTools.appendChild(b);
 });
 
-navList.addEventListener('click', (e) => {
-  const item = e.target.closest('.cs-item');
-  if (!item) return;
-  const value = item.dataset.value;
-  navLabel.innerHTML = item.innerHTML;
-  navList.querySelectorAll('.cs-item').forEach(i => i.classList.remove('active'));
-  item.classList.add('active');
-  navDropdown.classList.remove('open');
-  switchPanel(value);
+function selectTool(id) {
+  activePanel = id;
+  const t = TOOLS.find(x => x[0] === id);
+  railTools.querySelectorAll('.rail-btn').forEach(b => {
+    const on = b.dataset.value === id;
+    b.classList.toggle('active', on);
+    if (on) b.scrollIntoView({ block: 'nearest' });
+  });
+  const hasSettings = !!document.getElementById('settings-' + id);
+  settingsBtn.disabled = !hasSettings;
+  const label = hasSettings ? (SETTINGS_TITLES[id] || 'Settings') : t[2] + ' has no settings';
+  settingsBtn.title = label; settingsBtn.setAttribute('aria-label', label);
+  settingsBtn.dataset.label = label;
+  switchPanel(id);
+}
+
+settingsBtn.innerHTML = ic('gear');
+settingsBtn.addEventListener('click', () => {
+  if (settingsBtn.disabled) return;
+  openItemSettings(activePanel, SETTINGS_TITLES[activePanel]);
 });
 
-document.addEventListener('click', () => navDropdown.classList.remove('open'));
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const b = document.getElementById('themeToggle');
+  showTip(b, document.documentElement.getAttribute('data-theme') === 'dark' ? 'Dark mode' : 'Light mode');
+});
+
+// ---- Install (PWA) ----
+let deferredInstall = null;
+installBtn.innerHTML = ic('download');
+const isInstalled = () =>
+  window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true ||
+  (() => { try { return localStorage.getItem('rz_installed') === '1'; } catch (e) { return false; } })();
+function refreshInstallBtn() { installBtn.hidden = isInstalled(); }
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; refreshInstallBtn(); });
+window.addEventListener('appinstalled', () => {
+  try { localStorage.setItem('rz_installed', '1'); } catch (e) {}
+  deferredInstall = null; refreshInstallBtn();
+});
+window.matchMedia('(display-mode: standalone)').addEventListener('change', refreshInstallBtn);
+installBtn.addEventListener('click', async () => {
+  if (deferredInstall) {
+    deferredInstall.prompt();
+    const { outcome } = await deferredInstall.userChoice;
+    if (outcome === 'accepted') { try { localStorage.setItem('rz_installed', '1'); } catch (e) {} }
+    deferredInstall = null; refreshInstallBtn();
+  } else {
+    showTip(installBtn, 'Install: browser menu \u22EE \u2192 Install app / Add to Home screen', 5000);
+  }
+});
+refreshInstallBtn();
+function initRail() { selectTool('dice'); }
+
 
 // ==================== BUILD PANELS HTML ====================
 const panelsHTML = `
 <div class="panel active" id="panel-dice">
-  <div class="card"><div class="card-header"><div class="card-title">${ic('dice')} Roll the Dice</div><button class="item-settings-btn" onclick="openItemSettings('dice','Dice Settings')" aria-label="Dice settings">${ic('gear')}</button></div><div class="dice-stage" id="diceDisplay"></div><div class="sum-display" id="diceSum"></div><button class="btn btn-primary" onclick="rollDice()">${ic('dice')} Roll!</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">${ic('dice')} Roll the Dice</div></div><div class="dice-stage" id="diceDisplay"></div><div class="sum-display" id="diceSum"></div><button class="btn btn-primary" onclick="rollDice()">${ic('dice')} Roll!</button></div>
   <div class="card"><div class="flex items-center justify-between mb-16"><div class="card-title">${ic('clip')} History</div><button class="btn btn-secondary" onclick="saveHistoryText('dice')" style="padding:6px 12px;font-size:12px">${ic('save')} Save</button><button class="btn btn-danger" onclick="clearHistory('dice')">Clear</button></div><div class="history-list" id="history-dice"><div class="history-empty">No history yet</div></div></div>
 </div>
 <div class="panel" id="panel-coin">
-  <div class="card"><div class="card-header"><div class="card-title">${ic('coin')} Flip a Coin</div><button class="item-settings-btn" onclick="openItemSettings('coin','Coin Settings')" aria-label="Coin settings">${ic('gear')}</button></div><div class="coin-stage" onclick="flipCoin()"><div class="coin-shell" id="coinShell"><canvas id="coinCanvas"></canvas></div></div><div class="coin-stats"><div><div>${ic('crown')} Heads</div><div id="headsCount">0</div><div id="headsPct">—</div></div><div><div>${ic('trident')} Tails</div><div id="tailsCount">0</div><div id="tailsPct">—</div></div></div><button class="btn btn-primary" onclick="flipCoin()">${ic('coin')} Flip!</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">${ic('coin')} Flip a Coin</div></div><div class="coin-stage" onclick="flipCoin()"><div class="coin-shell" id="coinShell"><canvas id="coinCanvas"></canvas></div></div><div class="coin-stats"><div><div>${ic('crown')} Heads</div><div id="headsCount">0</div><div id="headsPct">—</div></div><div><div>${ic('trident')} Tails</div><div id="tailsCount">0</div><div id="tailsPct">—</div></div></div><button class="btn btn-primary" onclick="flipCoin()">${ic('coin')} Flip!</button></div>
   <div class="card"><div class="flex items-center justify-between mb-16"><div class="card-title">${ic('clip')} History</div><button class="btn btn-secondary" onclick="saveHistoryText('coin')" style="padding:6px 12px;font-size:12px">${ic('save')} Save</button><button class="btn btn-danger" onclick="clearHistory('coin')">Clear</button></div><div class="history-list" id="history-coin"><div class="history-empty">No history yet</div></div></div>
 </div>
 <div class="panel" id="panel-number">
-  <div class="card"><div class="card-header"><div class="card-title">${ic('hash')} Random Number</div><button class="item-settings-btn" onclick="openItemSettings('number','Number Settings')" aria-label="Number settings">${ic('gear')}</button></div><div class="result-box"><div id="numberResults" class="multi-result"><div class="multi-result-item">?</div></div></div><button class="btn btn-primary" onclick="pickNumber()">${ic('target')} Pick!</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">${ic('hash')} Random Number</div></div><div class="result-box"><div id="numberResults" class="multi-result"><div class="multi-result-item">?</div></div></div><button class="btn btn-primary" onclick="pickNumber()">${ic('target')} Pick!</button></div>
   <div class="card"><div class="flex items-center justify-between mb-16"><div class="card-title">${ic('clip')} History</div><button class="btn btn-secondary" onclick="saveHistoryText('number')" style="padding:6px 12px;font-size:12px">${ic('save')} Save</button><button class="btn btn-danger" onclick="clearHistory('number')">Clear</button></div><div class="history-list" id="history-number"><div class="history-empty">No history yet</div></div></div>
 </div>
 <div class="panel" id="panel-multi">
-  <div class="card"><div class="card-header"><div class="card-title">${ic('target')} Multi Choice</div><button class="item-settings-btn" onclick="openItemSettings('multi','Multi Choice Settings')" aria-label="Multi choice settings">${ic('gear')}</button></div><div class="result-box"><div id="multiResult" style="font-size:36px;color:var(--accent)">Add options</div></div><button class="btn btn-primary" onclick="pickMulti()">${ic('target')} Pick!</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">${ic('target')} Multi Choice</div></div><div class="result-box"><div id="multiResult" style="font-size:36px;color:var(--accent)">Add options</div></div><button class="btn btn-primary" onclick="pickMulti()">${ic('target')} Pick!</button></div>
   <div class="card"><div class="flex items-center justify-between mb-16"><div class="card-title">${ic('clip')} History</div><button class="btn btn-secondary" onclick="saveHistoryText('multi')" style="padding:6px 12px;font-size:12px">${ic('save')} Save</button><button class="btn btn-danger" onclick="clearHistory('multi')">Clear</button></div><div class="history-list" id="history-multi"><div class="history-empty">No history yet</div></div></div>
 </div>
 <div class="panel" id="panel-datetime">
-  <div class="card"><div class="card-header"><div class="card-title">${ic('calendar')} Random Date</div><button class="item-settings-btn" onclick="openItemSettings('datetime','Date Settings')" aria-label="Date settings">${ic('gear')}</button></div><div class="result-box"><div class="result-main" id="dtResult">?</div></div><button class="btn btn-primary" onclick="pickDatetime()">${ic('calendar')} Pick!</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">${ic('calendar')} Random Date</div></div><div class="result-box"><div class="result-main" id="dtResult">?</div></div><button class="btn btn-primary" onclick="pickDatetime()">${ic('calendar')} Pick!</button></div>
   <div class="card"><div class="flex items-center justify-between mb-16"><div class="card-title">${ic('clip')} History</div><button class="btn btn-secondary" onclick="saveHistoryText('datetime')" style="padding:6px 12px;font-size:12px">${ic('save')} Save</button><button class="btn btn-danger" onclick="clearHistory('datetime')">Clear</button></div><div class="history-list" id="history-datetime"><div class="history-empty">No history yet</div></div></div>
 </div>
 <div class="panel" id="panel-wheel">
-  <div class="card"><div class="card-header"><div class="card-title">${ic('wheel')} Spin Wheel</div><button class="item-settings-btn" onclick="openItemSettings('wheel','Wheel Settings')" aria-label="Wheel settings">${ic('gear')}</button></div><div class="wheel-container"><div class="wheel-wrap"><div class="wheel-pointer"></div><canvas id="wheelCanvas" width="280" height="280"></canvas></div></div><div class="wheel-result-banner" id="wheelBanner">Spin to win!</div><button class="btn btn-primary" onclick="spinWheel()">${ic('wheel')} Spin!</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">${ic('wheel')} Spin Wheel</div></div><div class="wheel-container"><div class="wheel-wrap"><div class="wheel-pointer"></div><canvas id="wheelCanvas" width="280" height="280"></canvas></div></div><div class="wheel-result-banner" id="wheelBanner">Spin to win!</div><button class="btn btn-primary" onclick="spinWheel()">${ic('wheel')} Spin!</button></div>
   <div class="card"><div class="flex items-center justify-between mb-16"><div class="card-title">${ic('clip')} History</div><button class="btn btn-secondary" onclick="saveHistoryText('wheel')" style="padding:6px 12px;font-size:12px">${ic('save')} Save</button><button class="btn btn-danger" onclick="clearHistory('wheel')">Clear</button></div><div class="history-list" id="history-wheel"><div class="history-empty">No history yet</div></div></div>
 </div>
 <div class="panel" id="panel-teams">
-  <div class="card"><div class="card-header"><div class="card-title">${ic('users')} Team Splitter</div><button class="item-settings-btn" onclick="openItemSettings('teams','Team Settings')" aria-label="Team settings">${ic('gear')}</button></div><div id="teamsOutput" style="min-height:60px"><div class="history-empty">Add players and press Split!</div></div><button class="btn btn-primary" onclick="splitTeams()">${ic('users')} Split!</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">${ic('users')} Team Splitter</div></div><div id="teamsOutput" style="min-height:60px"><div class="history-empty">Add players and press Split!</div></div><button class="btn btn-primary" onclick="splitTeams()">${ic('users')} Split!</button></div>
   <div class="card"><div class="flex items-center justify-between mb-16"><div class="card-title">${ic('clip')} History</div><button class="btn btn-secondary" onclick="saveHistoryText('teams')" style="padding:6px 12px;font-size:12px">${ic('save')} Save</button><button class="btn btn-danger" onclick="clearHistory('teams')">Clear</button></div><div class="history-list" id="history-teams"><div class="history-empty">No history yet</div></div></div>
 </div>
 
 <div class="panel" id="panel-timer">
-  <div class="card"><div class="card-header"><div class="card-title">${ic('timer')} Random Timer</div><button class="item-settings-btn" onclick="openItemSettings('timer','Timer Settings')" aria-label="Timer settings">${ic('gear')}</button></div><div class="result-box"><div class="timer-display" id="timerDisplay">?</div><div id="timerStatus" class="timer-status" style="text-align:center;margin-top:8px;color:var(--muted)">Press Randomize</div><div class="timer-progress-wrap"><div class="timer-progress-fill" id="timerProgressFill"></div></div></div><div class="flex gap-8" style="justify-content:center"><button class="btn btn-secondary" onclick="randomizeTimer()">${ic('dice')} Randomize</button><button class="btn btn-primary" id="timerStartBtn" onclick="toggleTimer()">${ic('play')} Start</button><button class="btn btn-secondary" onclick="resetTimer()">${ic('refresh')} Reset</button></div></div>
+  <div class="card"><div class="card-header"><div class="card-title">${ic('timer')} Random Timer</div></div><div class="result-box"><div class="timer-display" id="timerDisplay">?</div><div id="timerStatus" class="timer-status" style="text-align:center;margin-top:8px;color:var(--muted)">Press Randomize</div><div class="timer-progress-wrap"><div class="timer-progress-fill" id="timerProgressFill"></div></div></div><div class="flex gap-8" style="justify-content:center"><button class="btn btn-secondary" onclick="randomizeTimer()">${ic('dice')} Randomize</button><button class="btn btn-primary" id="timerStartBtn" onclick="toggleTimer()">${ic('play')} Start</button><button class="btn btn-secondary" onclick="resetTimer()">${ic('refresh')} Reset</button></div></div>
   <div class="card"><div class="flex items-center justify-between mb-16"><div class="card-title">${ic('clip')} History</div><button class="btn btn-secondary" onclick="saveHistoryText('timer')" style="padding:6px 12px;font-size:12px">${ic('save')} Save</button><button class="btn btn-danger" onclick="clearHistory('timer')">Clear</button></div><div class="history-list" id="history-timer"><div class="history-empty">No history yet</div></div></div>
 </div>
 <div class="panel" id="panel-card">
   <div class="card">
     <div class="card-header">
       <div class="card-title">${ic('card')} Playing Card</div>
-      <button class="item-settings-btn" onclick="openItemSettings('card','Card Settings')" aria-label="Card settings">${ic('gear')}</button>
+      
     </div>
     
     <div id="cardsDisplayArea" style="display:flex; justify-content:center; align-items:center; min-height:220px; margin:15px 0;">
@@ -3664,30 +3736,30 @@ const panelsHTML = `
   </div>
 </div>
 <div class="panel" id="panel-shuffle">
-  <div class="card"><div class="card-header"><div class="card-title">${ic('shuffle')} List Shuffler</div><button class="item-settings-btn" onclick="openItemSettings('shuffle','Shuffler Settings')" aria-label="Shuffler settings">${ic('gear')}</button></div><div id="shuffleResult" style="padding:12px;background:var(--surface2);border-radius:14px;margin-bottom:8px;min-height:70px"><span style="color:var(--muted)">Add items and press Shuffle</span></div><button class="btn btn-primary" onclick="shuffleList()">${ic('shuffle')} Shuffle!</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">${ic('shuffle')} List Shuffler</div></div><div id="shuffleResult" style="padding:12px;background:var(--surface2);border-radius:14px;margin-bottom:8px;min-height:70px"><span style="color:var(--muted)">Add items and press Shuffle</span></div><button class="btn btn-primary" onclick="shuffleList()">${ic('shuffle')} Shuffle!</button></div>
   <div class="card"><div class="flex items-center justify-between mb-16"><div class="card-title">${ic('clip')} History</div><button class="btn btn-secondary" onclick="saveHistoryText('shuffle')" style="padding:6px 12px;font-size:12px">${ic('save')} Save</button><button class="btn btn-danger" onclick="clearHistory('shuffle')">Clear</button></div><div class="history-list" id="history-shuffle"><div class="history-empty">No history yet</div></div></div>
 </div>
 
 <div class="panel" id="panel-password">
-  <div class="card"><div class="card-header"><div class="card-title">${ic('key')} Password Generator</div><button class="item-settings-btn" onclick="openItemSettings('password','Password Settings')" aria-label="Password settings">${ic('gear')}</button></div><div class="result-box" style="cursor:pointer" onclick="copyPassword()"><div id="passResult" style="font-size:22px;word-break:break-all">Press Generate</div><div id="passCopyHint" style="font-size:12px;color:var(--muted)">${ic('clip')} Click to copy</div></div><button class="btn btn-primary" onclick="generatePassword()">${ic('key')} Generate</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">${ic('key')} Password Generator</div></div><div class="result-box" style="cursor:pointer" onclick="copyPassword()"><div id="passResult" style="font-size:22px;word-break:break-all">Press Generate</div><div id="passCopyHint" style="font-size:12px;color:var(--muted)">${ic('clip')} Click to copy</div></div><button class="btn btn-primary" onclick="generatePassword()">${ic('key')} Generate</button></div>
   <div class="card"><div class="flex items-center justify-between mb-16"><div class="card-title">${ic('clip')} History</div><button class="btn btn-secondary" onclick="saveHistoryText('password')" style="padding:6px 12px;font-size:12px">${ic('save')} Save</button><button class="btn btn-danger" onclick="clearHistory('password')">Clear</button></div><div class="history-list" id="history-password"><div class="history-empty">No history yet</div></div></div>
 </div>
 
 <div class="panel" id="panel-color">
-  <div class="card"><div class="card-header"><div class="card-title">${ic('palette')} Random Color</div><button class="item-settings-btn" onclick="openItemSettings('color','Color Settings')" aria-label="Color settings">${ic('gear')}</button></div><div id="colorDisplay" onclick="pickColor()" style="width:100%;height:160px;border-radius:16px;background:#f5c518;cursor:pointer;margin-bottom:10px;display:flex;align-items:center;justify-content:center;transition:background 0.4s ease;box-shadow:0 8px 25px rgba(0,0,0,0.2)"><span style="font-size:40px;opacity:0.6">${ic('palette')}</span></div><div class="flex gap-8"><div style="flex:1;text-align:center;background:var(--surface2);border-radius:12px;padding:12px"><div id="colorHex" style="font-size:18px;font-weight:700">#F5C518</div><div style="font-size:11px;color:var(--muted)">HEX</div></div><div style="flex:1;text-align:center;background:var(--surface2);border-radius:12px;padding:12px"><div id="colorRgb" style="font-size:14px;font-weight:700">245,197,24</div><div style="font-size:11px;color:var(--muted)">RGB</div></div></div><button class="btn btn-primary" onclick="pickColor()" style="margin-top:8px">${ic('palette')} Pick Color!</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">${ic('palette')} Random Color</div></div><div id="colorDisplay" onclick="pickColor()" style="width:100%;height:160px;border-radius:16px;background:#f5c518;cursor:pointer;margin-bottom:10px;display:flex;align-items:center;justify-content:center;transition:background 0.4s ease;box-shadow:0 8px 25px rgba(0,0,0,0.2)"><span style="font-size:40px;opacity:0.6">${ic('palette')}</span></div><div class="flex gap-8"><div style="flex:1;text-align:center;background:var(--surface2);border-radius:12px;padding:12px"><div id="colorHex" style="font-size:18px;font-weight:700">#F5C518</div><div style="font-size:11px;color:var(--muted)">HEX</div></div><div style="flex:1;text-align:center;background:var(--surface2);border-radius:12px;padding:12px"><div id="colorRgb" style="font-size:14px;font-weight:700">245,197,24</div><div style="font-size:11px;color:var(--muted)">RGB</div></div></div><button class="btn btn-primary" onclick="pickColor()" style="margin-top:8px">${ic('palette')} Pick Color!</button></div>
   <div class="card"><div class="flex items-center justify-between mb-16"><div class="card-title">${ic('clip')} History</div><button class="btn btn-secondary" onclick="saveHistoryText('color')" style="padding:6px 12px;font-size:12px">${ic('save')} Save</button><button class="btn btn-danger" onclick="clearHistory('color')">Clear</button></div><div class="history-list" id="history-color"><div class="history-empty">No history yet</div></div></div>
 </div>
 
 
 <div class="panel" id="panel-domino">
-  <div class="card"><div class="card-header"><div class="card-title">${ic('domino')} Domino Tiles</div><button class="item-settings-btn" onclick="openItemSettings('domino','Domino Settings')" aria-label="Domino settings">${ic('gear')}</button></div><div class="domino-stage" id="dominoDisplay"></div><div class="domino-sum" id="dominoSum"></div><button class="btn btn-primary" onclick="drawDominoes()">${ic('domino')} Draw Dominoes!</button></div>
+  <div class="card"><div class="card-header"><div class="card-title">${ic('domino')} Domino Tiles</div></div><div class="domino-stage" id="dominoDisplay"></div><div class="domino-sum" id="dominoSum"></div><button class="btn btn-primary" onclick="drawDominoes()">${ic('domino')} Draw Dominoes!</button></div>
   <div class="card"><div class="flex items-center justify-between mb-16"><div class="card-title">${ic('clip')} History</div><button class="btn btn-secondary" onclick="saveHistoryText('domino')" style="padding:6px 12px;font-size:12px">${ic('save')} Save</button><button class="btn btn-danger" onclick="clearHistory('domino')">Clear</button></div><div class="history-list" id="history-domino"><div class="history-empty">No history yet</div></div></div>
 </div>
 <div class="panel" id="panel-bracket">
   <div class="card">
     <div class="card-header">
       <div class="card-title">${ic('trophy')} Bracket Tournament</div>
-      <button class="item-settings-btn" onclick="openItemSettings('bracket','Bracket Settings')" aria-label="Bracket settings">${ic('gear')}</button>
+      
     </div>
     <button class="btn btn-primary" onclick="startBracket()">${ic('trophy')} Start Tournament!</button>
   </div>
@@ -3778,7 +3850,7 @@ const panelsHTML = `
   <div class="card">
     <div class="card-header">
       <div class="card-title">${ic('smile')} Random Emoji</div>
-      <button class="item-settings-btn" onclick="openItemSettings('emoji','Emoji Settings')" aria-label="Emoji settings">${ic('gear')}</button>
+      
     </div>
     <div class="result-box" style="cursor:pointer" onclick="pickEmoji()">
       <div id="emojiMain" style="font-size:100px;line-height:1.1;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1)">🎲</div>
@@ -4287,6 +4359,7 @@ enhanceNumberInputs(document);
 enhanceDateInputs(document);
 layoutPanels();
 updatePanelsHeight();
+initRail();
 window.addEventListener('resize', updatePanelsHeight);
 window.addEventListener('orientationchange', () => setTimeout(updatePanelsHeight, 200));
 
